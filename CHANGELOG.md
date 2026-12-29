@@ -1,3 +1,5 @@
+## [2.1.3](https://github.com/yujinpan/el-select-tree/compare/v2.1.2...v2.1.3) (2026-12-29)
+
 ## [2.1.2](https://github.com/yujinpan/el-select-tree/compare/v2.1.1...v2.1.2) (2026-06-08)
 
 ### Bug Fixes
