@@ -4,6 +4,7 @@ import vue2 from '@vitejs/plugin-vue2';
 import vue2Jsx from '@vitejs/plugin-vue2-jsx';
 import { resolve } from 'path';
 import { resolveWithAlias } from 'path-ops';
+import { pathToFileURL } from 'url';
 import { defineConfig } from 'vite';
 
 const alias = {
@@ -33,14 +34,17 @@ export default defineConfig({
         // ignore external sass warnings for "10px / 2px"
         quietDeps: true,
         // resolve start path for "~", like: "~external/style/var.scss"
-        importer: (url: string) => {
-          return {
-            file: resolveWithAlias(
-              url.startsWith('~') ? url.slice(1) : url,
-              alias,
-            ),
-          };
-        },
+        importers: [
+          {
+            findFileUrl(url: string) {
+              const resolved = resolveWithAlias(
+                url.startsWith('~') ? url.slice(1) : url,
+                alias,
+              );
+              return resolved ? pathToFileURL(resolved) : null;
+            },
+          },
+        ],
       },
     },
   },
